@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Library>
+    <Book Id="1" Author="Шевченко Т.Г." Title="Кобзар" Faculty="ФІТ" Department="ІПЗ" />
+    <Book Id="2" Author="Таненбаум Е." Title="Комп'ютерні мережі" Faculty="ФЕЛ" Department="ТК" />
+    <Book Id="3" Author="Мартін Р." Title="Чистий код" Faculty="ФІТ" Department="ІПЗ" />
+    <Book Id="4" Author="Кнут Д." Title="Мистецтво програмування" Faculty="ФПМ" Department="ПМА" />
+    <Book Id="5" Author="Ріхтер Д." Title="CLR via C#" Faculty="ФІТ" Department="ІПЗ"  />
+</Library>
