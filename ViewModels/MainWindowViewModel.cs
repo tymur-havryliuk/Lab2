@@ -57,7 +57,6 @@ namespace Lab2.ViewModels
             set => RaiseAndSetIfChanged(ref _searchResults, value); 
         }
 
-        // Стратегії
         private bool _isSaxSelected = true;
         public bool IsSaxSelected { get => _isSaxSelected; set { if(RaiseAndSetIfChanged(ref _isSaxSelected, value) && value) _context.SetStrategy(new SaxAnalyzerStrategy()); } }
         private bool _isDomSelected;
@@ -135,17 +134,14 @@ namespace Lab2.ViewModels
             OnSearchFinished?.Invoke(new List<string>());
         }
 
-        // --- ДИНАМІЧНА ГЕНЕРАЦІЯ HTML ---
         private void TransformToHtml()
         {
             if (SearchResults == null || SearchResults.Count == 0) return;
 
             try
             {
-                // 1. Визначаємо, які колонки зараз є в результатах
                 var allKeys = SearchResults.SelectMany(d => d.Keys).Distinct().ToList();
 
-                // 2. Формуємо тимчасовий XML (дані)
                 XDocument tempDoc = new XDocument(new XElement("Library"));
                 if (tempDoc.Root != null)
                 {
@@ -162,20 +158,16 @@ namespace Lab2.ViewModels
                 string tempXmlPath = "temp_data.xml";
                 tempDoc.Save(tempXmlPath);
 
-                // 3. ГЕНЕРУЄМО XSLT ДИНАМІЧНО
-                // Ми створюємо XSL файл, який містить лише ті колонки, які є в allKeys
                 string tempXslPath = "temp_style.xsl";
                 string xslContent = GenerateDynamicXsl(allKeys);
                 File.WriteAllText(tempXslPath, xslContent);
 
-                // 4. Трансформація
                 XslCompiledTransform xslt = new XslCompiledTransform();
-                xslt.Load(tempXslPath); // Завантажуємо наш динамічний стиль
+                xslt.Load(tempXslPath);
 
                 string htmlPath = Path.ChangeExtension(SelectedFilePath, ".html");
-                xslt.Transform(tempXmlPath, htmlPath); // Трансформуємо наші дані
+                xslt.Transform(tempXmlPath, htmlPath);
                 
-                // 5. Відкриваємо результат
                 var process = new System.Diagnostics.Process();
                 process.StartInfo = new System.Diagnostics.ProcessStartInfo(htmlPath) { UseShellExecute = true };
                 process.Start();
@@ -186,7 +178,6 @@ namespace Lab2.ViewModels
             }
         }
 
-        // Метод для створення тексту XSLT файлу
         private string GenerateDynamicXsl(List<string> columns)
         {
             StringBuilder sb = new StringBuilder();
@@ -198,7 +189,6 @@ namespace Lab2.ViewModels
             sb.AppendLine("<h2>Результати пошуку</h2>");
             sb.AppendLine("<table border=\"1\">");
             
-            // Заголовки таблиці (динамічні)
             sb.AppendLine("<tr bgcolor=\"#9acd32\">");
             foreach (var col in columns)
             {
@@ -206,12 +196,10 @@ namespace Lab2.ViewModels
             }
             sb.AppendLine("</tr>");
 
-            // Дані таблиці (динамічні)
             sb.AppendLine("<xsl:for-each select=\"Library/Book\">");
             sb.AppendLine("<tr>");
             foreach (var col in columns)
             {
-                // select="@Author", select="@Year" і т.д.
                 sb.AppendLine($"<td><xsl:value-of select=\"@{col}\"/></td>");
             }
             sb.AppendLine("</tr>");

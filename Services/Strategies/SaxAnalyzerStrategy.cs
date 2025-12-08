@@ -14,19 +14,15 @@ namespace Lab2.Services.Strategies
             {
                 while (reader.Read())
                 {
-                    // Шукаємо елементи, у яких є атрибути (це наші книги)
                     if (reader.NodeType == XmlNodeType.Element && reader.HasAttributes)
                     {
                         var attributes = new Dictionary<string, string>();
                         
-                        // Читаємо ВСІ атрибути
                         while (reader.MoveToNextAttribute())
                         {
-                            // Використовуємо LocalName, щоб точно взяти "Year", "Author" тощо
                             attributes[reader.LocalName] = reader.Value;
                         }
 
-                        // Перевірка фільтрації
                         bool match = string.IsNullOrEmpty(attributeName) || 
                                      (attributes.ContainsKey(attributeName) && 
                                       attributes[attributeName].Contains(value ?? ""));

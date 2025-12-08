@@ -11,7 +11,6 @@ namespace Lab2.Services.Strategies
             XmlDocument doc = new XmlDocument();
             doc.Load(filePath);
 
-            // Беремо всі дочірні елементи кореневого вузла
             if (doc.DocumentElement == null) return results;
 
             foreach (XmlNode node in doc.DocumentElement.ChildNodes)
